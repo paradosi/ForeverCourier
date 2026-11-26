@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: |cffe3b664Forever|r Courier
+## Notes: Mails your crafting materials to the alts who use them: herbs to the alchemist, leather to the leatherworker. One button at the mailbox. /courier
+## Author: paradosi-Dreamscythe
+## Version: 0.1.0
+## Category-enUS: Mail
+## IconTexture: Interface\AddOns\ForeverCourier\media\textures\logo
+## SavedVariables: ForeverCourierDB
+## OptionalDeps: ForeverAlts
+## AddonCompartmentFunc: ForeverCourier_OnCompartmentClick
+
+Theme.lua
+Core.lua
+Rules.lua
+Send.lua
+MailUI.lua
+RulesUI.lua

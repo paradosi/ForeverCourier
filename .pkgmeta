@@ -1,0 +1,14 @@
+package-as: ForeverCourier
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - .github
+  - .gitignore
+  - media/art
+  - media/screenshots
+  - tests
