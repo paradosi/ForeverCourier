@@ -68,6 +68,12 @@ function CreateFrame(kind, name, parent)
 end
 UIParent = NewWidget("Frame", "UIParent")
 GameTooltip = NewWidget("GameTooltip", "GameTooltip")
+Minimap = NewWidget("Frame", "Minimap")
+function Minimap.GetWidth() return 140 end
+function Minimap.GetHeight() return 140 end
+function Minimap.GetCenter() return 100, 100 end
+function Minimap.GetEffectiveScale() return 1 end
+function GetCursorPosition() return 0, 0 end
 UISpecialFrames = {}
 local printed = {}
 DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) table.insert(printed, m) end }
@@ -430,6 +436,27 @@ check(ForeverCourierRules and ForeverCourierRules:IsShown(), "/courier opens the
 ns.RefreshRules()
 SlashCmdList.FOREVERCOURIER("rules")
 check(not ForeverCourierRules:IsShown(), "and closes it")
+
+---- Minimap button
+
+local mb = ForeverCourierMinimapButton
+check(mb and mb.shown, "minimap: the button is there")
+check(ns.settings.minimapAngle == 265, "minimap: its default place")
+SlashCmdList.FOREVERCOURIER("minimap")
+check(not mb.shown and ns.settings.minimap == false, "minimap: /courier minimap hides it")
+SlashCmdList.FOREVERCOURIER("rules")
+local tick = ForeverCourierRules.minimapTick
+check(tick and tick.checked == false, "minimap: the rules window's tick follows /courier minimap")
+tick.scripts.OnClick(tick)
+check(mb.shown and ns.settings.minimap == true, "minimap: the tick shows the button again")
+GameTooltip = NewWidget("GameTooltip", "GameTooltip")  -- the tooltip test above swapped it
+mb.scripts.OnEnter(mb); mb.scripts.OnDragStart(mb); mb.scripts.OnUpdate(mb); mb.scripts.OnDragStop(mb)
+check(type(ns.settings.minimapAngle) == "number" and ns.settings.minimapAngle ~= 265, "minimap: dragging saves its place")
+printed = {}
+mb.scripts.OnClick(mb, "RightButton")
+check(#printed > 0, "minimap: right-click prints what the bags would send")
+mb.scripts.OnClick(mb, "LeftButton")
+check(not ForeverCourierRules:IsShown(), "minimap: left-click closes the rules window")
 
 print(failures == 0 and "\nall passed" or ("\n" .. failures .. " FAILED"))
 os.exit(failures == 0 and 0 or 1)

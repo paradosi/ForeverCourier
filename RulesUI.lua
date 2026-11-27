@@ -252,7 +252,7 @@ local function Build()
 
     scroll = CreateFrame("ScrollFrame", nil, win)
     scroll:SetPoint("TOPLEFT", slot, "BOTTOMLEFT", 0, -12)
-    scroll:SetPoint("BOTTOMRIGHT", win, "BOTTOMRIGHT", -T.PAD, T.PAD + 22)
+    scroll:SetPoint("BOTTOMRIGHT", win, "BOTTOMRIGHT", -T.PAD, T.PAD + 46)
     content = CreateFrame("Frame", nil, scroll)
     content:SetSize(W - 2 * T.PAD, 10)
     scroll:SetScrollChild(content)
@@ -264,6 +264,40 @@ local function Build()
     win.noItems = T.Text(win, T.mono, 10, C.muted)
     win.noItems:SetPoint("TOPLEFT", scroll, "TOPLEFT", 0, -4)
     win.noItems:SetText("No single-item rules.")
+
+    -- The minimap button's on/off: a hairline box, gold square when on
+    local tick = CreateFrame("Button", nil, win)
+    tick:SetSize(W - 2 * T.PAD, 16)
+    tick:SetPoint("BOTTOMLEFT", T.PAD, T.PAD + 20)
+    local box = CreateFrame("Frame", nil, tick)
+    box:SetSize(12, 12)
+    box:SetPoint("LEFT")
+    local boxBg = box:CreateTexture(nil, "BACKGROUND")
+    boxBg:SetAllPoints()
+    T.Fill(boxBg, C.raised)
+    T.Border(box)
+    local mark = tick:CreateTexture(nil, "OVERLAY")
+    mark:SetPoint("TOPLEFT", box, 3, -3)
+    mark:SetPoint("BOTTOMRIGHT", box, -3, 3)
+    T.Fill(mark, C.accent)
+    local tickText = T.Text(tick, T.display, 11, C.secondary)
+    tickText:SetPoint("LEFT", box, "RIGHT", 8, 0)
+    tickText:SetText("SHOW THE MINIMAP BUTTON")
+    local tickNote = T.Text(tick, T.mono, 9, C.muted)
+    tickNote:SetPoint("LEFT", tickText, "RIGHT", 10, 0)
+    tickNote:SetText("left-click: these rules · right-click: what would go")
+    function tick:SetChecked(on)
+        self.checked = on and true or false
+        mark:SetShown(self.checked)
+    end
+    tick:SetScript("OnClick", function(self)
+        self:SetChecked(not self.checked)
+        ns.settings.minimap = self.checked
+        if ns.UpdateMinimapButton then ns.UpdateMinimapButton() end
+    end)
+    tick:SetScript("OnEnter", function() tickText:SetTextColor(C.primary[1], C.primary[2], C.primary[3]) end)
+    tick:SetScript("OnLeave", function() tickText:SetTextColor(C.secondary[1], C.secondary[2], C.secondary[3]) end)
+    win.minimapTick = tick
 
     win.foot = T.Text(win, T.mono, 9, C.muted)
     win.foot:SetPoint("BOTTOMLEFT", T.PAD, T.PAD)
@@ -278,6 +312,7 @@ function ns.RefreshRules()
         if not r.box:HasFocus() then r.box:SetText(ns.db.categories[sub] or "") end
     end
     win.suggest:SetEnabled(#ns.KnownAlts() > 0)
+    win.minimapTick:SetChecked(ns.settings.minimap)
 
     if dropID then
         win.slot.icon:SetTexture(C_Item.GetItemIconByID(dropID))

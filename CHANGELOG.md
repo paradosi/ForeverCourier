@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Minimap button**: left-click opens or closes the rules, right-click lists what your bags would send and to
+  whom, drag it around the edge. Turn it off with the tick at the bottom of the rules window or `/courier minimap`.
+
 ## v0.1.0
 
 - First version. Set who gets each kind of crafting material (Herbs, Cloth, Leather,

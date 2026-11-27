@@ -75,6 +75,11 @@ On your blacksmith, his own Metal & Stone rule names him, so his ore stays put. 
 | `/courier item [item] Name` | Item rule. Shift-click the item into chat for the link, or give its ID. `keep` or `clear` instead of a name |
 | `/courier panel` | Turn the mailbox panel off or on |
 | `/courier tooltip` | Turn the tooltip line off or on |
+| `/courier minimap` | Show or hide the minimap button |
+
+The **minimap button** opens the rules on left-click and, on right-click, prints what your bags would send now
+(who, how many items, how many letters). Drag it around the edge to move it. The tick at the bottom of the rules
+window shows or hides it.
 
 ## Configuration
 
@@ -86,6 +91,8 @@ Saved account-wide in `ForeverCourierDB`, so every character uses the same rules
 | `items[itemID]` | empty | Recipient for one item, or `false` = keep |
 | `settings.panel` | `true` | Show the panel at the mailbox |
 | `settings.tooltip` | `true` | The *Courier:* line on item tooltips |
+| `settings.minimap` | `true` | Show the minimap button |
+| `settings.minimapAngle` | `265` | Where the button sits on the minimap's edge, in degrees |
 | `suggested` | unset | Set once the first-login suggestion has run |
 
 ## How it works

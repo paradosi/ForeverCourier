@@ -15,3 +15,5 @@ Rules.lua
 Send.lua
 MailUI.lua
 RulesUI.lua
+MinimapButton.lua
+Minimap.lua

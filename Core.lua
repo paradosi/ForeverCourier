@@ -17,6 +17,8 @@ local addonName, ns = ...
 ns.defaults = {
     panel = true,        -- show the courier panel beside the mail window
     tooltip = true,      -- "Courier: to <name>" on item tooltips
+    minimap = true,      -- the button on the minimap's edge (Minimap.lua)
+    minimapAngle = 265,  -- where on the edge, in degrees (drag the button to move it)
 }
 
 local function Print(msg)
@@ -108,6 +110,7 @@ end)
 -- A first run with ForeverAlts installed gets rules proposed from its professions.
 -- PLAYER_LOGIN, not ADDON_LOADED: ForeverAlts' saved data may load after ours.
 ns:On("PLAYER_LOGIN", function()
+    if ns.CreateMinimapButton then ns.CreateMinimapButton() end
     if not ns.db.suggested and next(ns.db.categories) == nil then
         local filled = ns.Suggest and ns.Suggest() or 0
         if filled > 0 then
@@ -125,7 +128,7 @@ function ForeverCourier_OnCompartmentClick()
 end
 
 local HELP = "/courier opens the rules · /courier send · /courier stop · "
-    .. "/courier item [item] Name|keep|clear · /courier panel · /courier tooltip"
+    .. "/courier item [item] Name|keep|clear · /courier panel · /courier tooltip · /courier minimap"
 
 SLASH_FOREVERCOURIER1 = "/courier"
 SLASH_FOREVERCOURIER2 = "/forevercourier"
@@ -151,6 +154,11 @@ SlashCmdList.FOREVERCOURIER = function(msg)
         ns.settings.panel = not ns.settings.panel
         Print("mailbox panel " .. (ns.settings.panel and "on" or "off") .. ".")
         if ns.RefreshPanel then ns.RefreshPanel() end
+    elseif cmd == "minimap" then
+        ns.settings.minimap = not ns.settings.minimap
+        ns.UpdateMinimapButton()
+        Print("minimap button " .. (ns.settings.minimap and "shown" or "hidden") .. ".")
+        if ns.RefreshRules then ns.RefreshRules() end
     elseif cmd == "tooltip" then
         ns.settings.tooltip = not ns.settings.tooltip
         Print("tooltip line " .. (ns.settings.tooltip and "on" or "off") .. ".")
