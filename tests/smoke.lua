@@ -90,6 +90,7 @@ SlashCmdList = {}
 
 local now = 0
 local queue = {}   -- { at, fn }
+C_AddOns = { GetAddOnMetadata = function(_, k) return ({ Version = "0.1.0", ["X-Website"] = "https://github.com/paradosi/ForeverCourier" })[k] end }
 C_Timer = { After = function(sec, fn) table.insert(queue, { at = now + sec, fn = fn }) end }
 local function RunAll(limit)
     for _ = 1, limit or 500 do
@@ -103,7 +104,7 @@ end
 
 ---- Player, items, bags
 
-local player = { "Zot", "Warrior" }
+local player = { "Vex", "Warden" }
 function UnitName() return player[1], player[2] end
 
 -- id -> name, class, subclass
@@ -236,13 +237,13 @@ TooltipDataProcessor = { AddTooltipPostCall = function(_, fn) TOOLTIP_HOOK = fn 
 ---- ForeverAlts' saved data
 
 ForeverAltsDB = { chars = {
-    ["|Para Dosi"] = { name = "Para Dosi", profs = { { name = "Tailoring", skillLine = 197, rank = 50 },
+    ["|Pella Doss"] = { name = "Pella Doss", profs = { { name = "Tailoring", skillLine = 197, rank = 50 },
                                                      { name = "Enchanting", skillLine = 333, rank = 40 } } },
-    ["|Zot Ciran"] = { name = "Zot Ciran", profs = { { name = "Alchemy", skillLine = 171, rank = 60 } } },
-    ["|Zot Forever"] = { name = "Zot Forever", profs = { { name = "Alchemy", skillLine = 171, rank = 40 } } },
-    ["|Zot Warrior"] = { name = "Zot Warrior", profs = { { name = "Blacksmithing", skillLine = 164, rank = 30 },
+    ["|Vex Cairn"] = { name = "Vex Cairn", profs = { { name = "Alchemy", skillLine = 171, rank = 60 } } },
+    ["|Vex Fallow"] = { name = "Vex Fallow", profs = { { name = "Alchemy", skillLine = 171, rank = 40 } } },
+    ["|Vex Warden"] = { name = "Vex Warden", profs = { { name = "Blacksmithing", skillLine = 164, rank = 30 },
                                                          { name = "Cooking", skillLine = 185, rank = 10 } } },
-    ["|Kim Zu"] = { name = "Kim Zu", profs = { { name = "Skinning", skillLine = 393, rank = 70 },
+    ["|Kai Lu"] = { name = "Kai Lu", profs = { { name = "Skinning", skillLine = 393, rank = 70 },
                                                { name = "Cooking", skillLine = 185, rank = 60 } } },
 } }
 
@@ -260,14 +261,14 @@ Fire("PLAYER_LOGIN")
 
 ---- Suggestions
 
-check(ns.db.categories[9] == "Zot Ciran", "Suggest: herbs to the best alchemist (Zot Ciran 60 over Zot Forever 40)")
-check(ns.db.categories[5] == "Para Dosi", "Suggest: cloth to the tailor")
-check(ns.db.categories[12] == "Para Dosi", "Suggest: enchanting to the enchanter")
-check(ns.db.categories[7] == "Zot Warrior", "Suggest: metal & stone to the blacksmith")
-check(ns.db.categories[8] == "Kim Zu", "Suggest: cooking to the best cook")
+check(ns.db.categories[9] == "Vex Cairn", "Suggest: herbs to the best alchemist (Vex Cairn 60 over Vex Fallow 40)")
+check(ns.db.categories[5] == "Pella Doss", "Suggest: cloth to the tailor")
+check(ns.db.categories[12] == "Pella Doss", "Suggest: enchanting to the enchanter")
+check(ns.db.categories[7] == "Vex Warden", "Suggest: metal & stone to the blacksmith")
+check(ns.db.categories[8] == "Kai Lu", "Suggest: cooking to the best cook")
 check(ns.db.categories[6] == nil, "Suggest: no leatherworker, so leather stays empty")
 check(ns.db.categories[11] == nil, "Suggest: never fills Other")
-check(ns.db.categories[10] == "Zot Ciran", "Suggest: elemental falls to the alchemist")
+check(ns.db.categories[10] == "Vex Cairn", "Suggest: elemental falls to the alchemist")
 check(Said("filled 6 category rules"), "login says what it filled")
 printed = {}
 ns.SetCategoryRule(10, "")
@@ -277,19 +278,19 @@ check(not Said("filled"), "a second login with rules set suggests nothing")
 
 ---- Rules and the plan
 
-ns.SetCategoryRule(6, "  kim   zu ")
-check(ns.db.categories[6] == "Kim Zu", "a typed name is tidied (spaces, capitals)")
-ns.SetItemRule(3371, "Zot Forever")
+ns.SetCategoryRule(6, "  kai   lu ")
+check(ns.db.categories[6] == "Kai Lu", "a typed name is tidied (spaces, capitals)")
+ns.SetItemRule(3371, "Vex Fallow")
 ns.SetItemRule(785, "keep")
-check(ns.db.items[3371] == "Zot Forever" and ns.db.items[785] == false, "item rules: a name and keep")
-check(select(1, ns.Route(3371)) == "Zot Forever" and select(2, ns.Route(3371)) == "item", "Route: item rule")
-check(select(1, ns.Route(765)) == "Zot Ciran" and select(2, ns.Route(765)) == "category", "Route: category")
+check(ns.db.items[3371] == "Vex Fallow" and ns.db.items[785] == false, "item rules: a name and keep")
+check(select(1, ns.Route(3371)) == "Vex Fallow" and select(2, ns.Route(3371)) == "item", "Route: item rule")
+check(select(1, ns.Route(765)) == "Vex Cairn" and select(2, ns.Route(765)) == "category", "Route: category")
 check(ns.Route(785) == false, "Route: keep beats the herb category")
 check(ns.Route(5000) == nil, "Route: no rule for a quest item")
 
 local contents = {}
 for _ = 1, 14 do table.insert(contents, { id = 2447, n = 20 }) end   -- 14 herb stacks: 2 letters
-table.insert(contents, { id = 2318, n = 10, bag = 1 })                -- leather to Kim Zu
+table.insert(contents, { id = 2318, n = 10, bag = 1 })                -- leather to Kai Lu
 table.insert(contents, { id = 2589, n = 20, bag = 5 })                -- cloth, reagent bag
 table.insert(contents, { id = 2589, n = 7, bag = 1, bound = true })   -- soulbound: never
 table.insert(contents, { id = 5000, n = 1, bag = 1 })                 -- quest class
@@ -303,13 +304,13 @@ local plan = ns.Plan()
 local by = {}
 for _, m in ipairs(plan) do by[m.to] = m end
 check(#plan == 4, "plan: four recipients (got " .. #plan .. ")")
-check(by["Zot Ciran"] and #by["Zot Ciran"].slots == 14 and ns.Letters(by["Zot Ciran"]) == 2,
+check(by["Vex Cairn"] and #by["Vex Cairn"].slots == 14 and ns.Letters(by["Vex Cairn"]) == 2,
       "plan: 14 herb stacks are two letters")
-check(by["Para Dosi"] and by["Para Dosi"].items[2589] == 20, "plan: only the unbound cloth, from the reagent bag")
-check(by["Kim Zu"] and by["Kim Zu"].items[2318] == 10, "plan: leather")
-check(by["Zot Forever"] and by["Zot Forever"].items[3371] == 3, "plan: the vial by item rule")
-check(not by["Zot Warrior"] and plan.skipped.self == 1, "plan: copper bar addressed to me is skipped and counted")
-check(plan[1].to == "Kim Zu" and plan[4].to == "Zot Forever", "plan: sorted by name")
+check(by["Pella Doss"] and by["Pella Doss"].items[2589] == 20, "plan: only the unbound cloth, from the reagent bag")
+check(by["Kai Lu"] and by["Kai Lu"].items[2318] == 10, "plan: leather")
+check(by["Vex Fallow"] and by["Vex Fallow"].items[3371] == 3, "plan: the vial by item rule")
+check(not by["Vex Warden"] and plan.skipped.self == 1, "plan: copper bar addressed to me is skipped and counted")
+check(plan[1].to == "Kai Lu" and plan[4].to == "Vex Fallow", "plan: sorted by name")
 
 ---- Tooltip line
 
@@ -318,7 +319,7 @@ local tip = { AddLine = function(_, t) table.insert(lines, t) end }
 GameTooltip = tip
 TOOLTIP_HOOK(tip, { id = 2447 })
 TOOLTIP_HOOK(tip, { id = 785 })
-check(lines[1] and lines[1]:find("Zot Ciran") and lines[1]:find("category"), "tooltip: herb names its alchemist")
+check(lines[1] and lines[1]:find("Vex Cairn") and lines[1]:find("category"), "tooltip: herb names its alchemist")
 check(lines[2] and lines[2]:find("kept"), "tooltip: kept item says so")
 
 ---- A whole run
@@ -334,8 +335,8 @@ RunAll()
 check(#sent == 5, "five letters went out (got " .. #sent .. ")")
 local per = {}
 for _, l in ipairs(sent) do per[l.to] = (per[l.to] or 0) + 1 end
-check(per["Zot Ciran"] == 2 and per["Kim Zu"] == 1 and per["Para Dosi"] == 1 and per["Zot Forever"] == 1,
-      "letters per recipient: 2 Zot Ciran, 1 each for the others")
+check(per["Vex Cairn"] == 2 and per["Kai Lu"] == 1 and per["Pella Doss"] == 1 and per["Vex Fallow"] == 1,
+      "letters per recipient: 2 Vex Cairn, 1 each for the others")
 local maxSlots = 0
 for _, l in ipairs(sent) do maxSlots = math.max(maxSlots, l.slots) end
 check(maxSlots == 12, "no letter carries more than 12 attachments")
@@ -347,7 +348,7 @@ check(BagCount(2840) == 5 and BagCount(785) == 5 and BagCount(5000) == 1 and Bag
       "copper bar (mine), mageroyal (kept) and quest items stayed")
 check(BagCount(2589) == 7, "the soulbound cloth stayed")
 check(not ns.IsSending(), "the run finished")
-check(Said("sent: Kim Zu 1 letter %(10 items%)") and Said("Zot Ciran 2 letters %(280 items%)"),
+check(Said("sent: Kai Lu 1 letter %(10 items%)") and Said("Vex Cairn 2 letters %(280 items%)"),
       "summary names letters and items per recipient")
 check(tabClicks == 1 and SendMailFrame:IsShown(), "switched to the Send Mail tab once")
 
@@ -360,7 +361,7 @@ check(Said("nothing in your bags"), "a second run has nothing to send")
 ---- A refused letter stops the run and leaves the attachments
 
 Fill({ { id = 2447, n = 5 }, { id = 2318, n = 5 } })
-server.refuse["Kim Zu"] = "Cannot find player"
+server.refuse["Kai Lu"] = "Cannot find player"
 sent, printed = {}, {}
 ns.StartSending()
 RunAll()
@@ -376,7 +377,7 @@ ns.StartSending()
 RunAll()
 check(Said("already holds items") and #sent == 0, "won't add to a letter already in progress")
 ClearSendMail()
-server.refuse["Kim Zu"] = nil
+server.refuse["Kai Lu"] = nil
 
 ---- Attachments that register late are waited for
 
@@ -423,8 +424,8 @@ money = 100000
 ---- Slash commands
 
 printed = {}
-SlashCmdList.FOREVERCOURIER("item |cff9d9d9d|Hitem:2770::::::::|h[Copper Ore]|h|r Zot Warrior")
-check(ns.db.items[2770] == "Zot Warrior", "/courier item with a link sets the rule")
+SlashCmdList.FOREVERCOURIER("item |cff9d9d9d|Hitem:2770::::::::|h[Copper Ore]|h|r Vex Warden")
+check(ns.db.items[2770] == "Vex Warden", "/courier item with a link sets the rule")
 SlashCmdList.FOREVERCOURIER("item 2770 clear")
 check(ns.db.items[2770] == nil, "/courier item <id> clear removes it")
 SlashCmdList.FOREVERCOURIER("panel")

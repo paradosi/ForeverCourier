@@ -173,6 +173,18 @@ local function Build()
     T.Close(win, function() win:Hide() end)
     T.GoldLine(win, -36)
 
+    -- Version and the support link, standard on every addon (W.CopyDialog: addons
+    -- can't open a browser, so the address shows selected for Ctrl+C)
+    local chip = T.Chip(win)
+    chip:SetPoint("TOPRIGHT", win, "TOPRIGHT", -40, -15)
+    chip:SetText("V" .. (ns.VERSION or "?"))
+    if ns.WEBSITE then
+        local help = T.Button(win, "Help", 56)
+        help:SetHeight(20)
+        help:SetPoint("RIGHT", chip, "LEFT", -16, 0)
+        help:SetScript("OnClick", function() ns.W.CopyDialog("Help and bug reports", ns.WEBSITE) end)
+    end
+
     -- Categories
     local sec = Section(win, -50, "By category (Trade Goods)")
     win.suggest = T.Button(win, "Suggest", 80)

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Renamed **Forever Mail Courier** (the AddOns folder is still `ForeverCourier`, so your rules carry over)
+- The rules window shows the version and has a **Help** button with the GitHub address to copy; `/courier help` prints both
 - **Minimap button**: left-click opens or closes the rules, right-click lists what your bags would send and to
   whom, drag it around the edge. Turn it off with the tick at the bottom of the rules window or `/courier minimap`.
 

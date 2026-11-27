@@ -53,7 +53,7 @@ local function Subject(items)
         if #s + #piece > SUBJECT_MAX - 2 then return s .. ", …" end
         s = s .. piece
     end
-    return s ~= "" and s or "Forever Courier"
+    return s ~= "" and s or "Forever Mail Courier"
 end
 
 local function Summary()

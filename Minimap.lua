@@ -34,7 +34,7 @@ function ns.CreateMinimapButton()
     button = ns.MinimapButton({
         name = "ForeverCourierMinimapButton",
         icon = "Interface\\AddOns\\ForeverCourier\\media\\textures\\logo",
-        title = "Forever Courier",
+        title = "Forever Mail Courier",
         lines = { "Left-click: open or close the rules", "Right-click: what your bags would send" },
         db = ns.settings,
         onClick = function(mouseButton)

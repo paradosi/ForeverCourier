@@ -1,6 +1,6 @@
-<p align="center"><img src="media/art/logo_400.png" width="120" alt="Forever Courier logo"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/paradosi/ForeverCourier/main/media/art/logo_400.png" width="120" alt="Forever Mail Courier logo"></p>
 
-# Forever Courier
+# Forever Mail Courier
 
 **Mails your crafting materials to the alts who use them.** Herbs to your alchemist, leather to
 your leatherworker, cloth to your tailor: set it up once, and at any mailbox one button sends
@@ -29,8 +29,9 @@ For **WoW Forever** only.
   closes or you run out of postage.
 - **Never sent:** soulbound items, quest items, locked slots, and anything whose rule names the
   character you're playing.
-- **Tooltip line** on every item with a rule: *Courier: to Zot Ciran (category)*.
+- **Tooltip line** on every item with a rule: *Courier: to Vex Cairn (category)*.
 - wowdb.dev's look (navy, gold, Oswald and JetBrains Mono), no libraries.
+- **Help and bug reports:** the rules window shows the installed version, and its **Help** button gives you the GitHub address to copy.
 
 ## Requirements
 
@@ -40,8 +41,9 @@ For **WoW Forever** only.
 
 ## Install
 
-Not on CurseForge or Wago yet. Copy the folder into
-`World of Warcraft\_forever_\Interface\AddOns\ForeverCourier` (the folder must be named
+From [CurseForge](https://www.curseforge.com/projects/1834692) or [Wago](https://addons.wago.io/addons/rN4rqwKD)
+with your addon manager, or copy the folder into
+`World of Warcraft\_forever_\Interface\AddOns\ForeverCourier` (the folder keeps the name
 `ForeverCourier`), or from this repo: `wowdev deploy ForeverCourier --flavor forever`.
 
 ## Usage
@@ -57,10 +59,10 @@ Not on CurseForge or Wago yet. Copy the folder into
 
 | You want | Rule |
 |---|---|
-| Every herb to your alchemist | Herbs → `Zot Ciran` |
-| Ore to the blacksmith, but Copper Ore to the engineer | Metal & Stone → `Zot Warrior`; item Copper Ore → `Kim Zu` |
+| Every herb to your alchemist | Herbs → `Vex Cairn` |
+| Ore to the blacksmith, but Copper Ore to the engineer | Metal & Stone → `Vex Warden`; item Copper Ore → `Kai Lu` |
 | Silverleaf stays with whoever gathered it | item Silverleaf → `keep` |
-| Vials to the alchemist (they're in "Other") | item Empty Vial → `Zot Ciran` |
+| Vials to the alchemist (they're in "Other") | item Empty Vial → `Vex Cairn` |
 
 On your blacksmith, his own Metal & Stone rule names him, so his ore stays put. The panel notes
 "N stacks are for this character: kept."
@@ -76,6 +78,7 @@ On your blacksmith, his own Metal & Stone rule names him, so his ore stays put. 
 | `/courier panel` | Turn the mailbox panel off or on |
 | `/courier tooltip` | Turn the tooltip line off or on |
 | `/courier minimap` | Show or hide the minimap button |
+| `/courier help` | The version, the GitHub link and the commands |
 
 The **minimap button** opens the rules on left-click and, on right-click, prints what your bags would send now
 (who, how many items, how many letters). Drag it around the edge to move it. The tick at the bottom of the rules
@@ -131,7 +134,7 @@ isn't in the next plan:
    `UI_ERROR_MESSAGE`), `MAIL_CLOSED` or 15 s without an answer ends the run with a message.
 
 **Names.** Forever names are *First Last* and there are no realms. Names are compared ignoring
-case, extra spaces and hyphens, and stored capitalised ("kim zu" → "Kim Zu").
+case, extra spaces and hyphens, and stored capitalised ("kai lu" → "Kai Lu").
 
 ## Design decisions
 

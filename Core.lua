@@ -28,7 +28,7 @@ ns.Print = Print
 
 ---- Names
 
--- "Para Dosi", "para dosi", "Para-Dosi" and "  Para  Dosi " all name the same character
+-- "Pella Doss", "pella doss", "Pella-Doss" and "  Pella  Doss " all name the same character
 function ns.Normal(name)
     return ((name or ""):lower():gsub("%-", " "):gsub("%s+", " "):match("^%s*(.-)%s*$"))
 end
