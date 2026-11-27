@@ -2,7 +2,7 @@
 ## Title: |cffe3b664Forever|r Mail Courier
 ## Notes: Mails your crafting materials to the alts who use them: herbs to the alchemist, leather to the leatherworker. One button at the mailbox. /courier
 ## Author: paradosi-Dreamscythe
-## Version: 0.1.0
+## Version: 1.0.0
 ## X-Website: https://github.com/paradosi/ForeverCourier
 ## X-Curse-Project-ID: 1834692
 ## X-Wago-ID: rN4rqwKD

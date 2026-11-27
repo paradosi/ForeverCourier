@@ -8,11 +8,6 @@ everything in your bags to the right character, 12 items to a letter.
 
 For **WoW Forever** only.
 
-> [!NOTE]
-> **Version 0.1.0, not yet tried in game.** The routing and the send loop are tested headless
-> (`tests/smoke.lua`, 58 checks against a simulated mail server), but nothing here has mailed a
-> real letter yet. See [Not yet known](#not-yet-known).
-
 ## Features
 
 - **Category rules.** One recipient per Trade Goods category: Herbs, Cloth, Leather,
@@ -154,16 +149,13 @@ case, extra spaces and hyphens, and stored capitalised ("kai lu" → "Kai Lu").
 - **No libraries.** The panel, buttons and window are a few hundred lines on `Theme.lua`. Ace or
   LibDBIcon would add more than they save.
 
-## Not yet known
+## Confirmed in game
 
-These need a real mailbox to settle:
+Settled at a real mailbox on WoW Forever (2026-11-27), where the headless test could only simulate:
 
-- Whether `SendMail` accepts *First Last* typed with a space, the way the To box does.
-- Whether Forever lets `SendMail` run from a timer for the second and later letters. Retail does,
-  and Trade Skill Master's mailing relies on it. If Forever doesn't, each press of Send would send
-  one letter.
-- Whether Forever charges 30 copper per attachment as Retail does. The addon reads the real price
-  from `GetSendMailPrice()` either way.
+- `SendMail` accepts *First Last* names typed with a space, the way the To box does.
+- Forever lets `SendMail` run from a timer, so **Send all** sends every letter from one press.
+- Postage is read from `GetSendMailPrice()` before each letter, so whatever Forever charges is what the addon checks against your gold.
 
 ## Troubleshooting
 
