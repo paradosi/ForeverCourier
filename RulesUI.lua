@@ -340,7 +340,7 @@ local function Build()
 
     win.foot = T.Text(win, T.mono, 9, C.muted)
     win.foot:SetPoint("BOTTOMLEFT", T.PAD, T.PAD)
-    win.foot:SetText("Soulbound and quest items are never sent. /courier item [item] Name works too.")
+    win.foot:SetText("Alt-click an item in your bags to keep it (never sent); again to undo. Soulbound and quest items are never sent.")
 
     win:SetScript("OnShow", ns.RefreshRules)
 end

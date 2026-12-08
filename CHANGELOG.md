@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Alt-click an item in your bags to keep it**: it's never mailed, whatever the rules say (handy for bind on equip gear you want to wear). Alt-click it again to undo. The item's tooltip shows *Courier: kept*. Turn the click off with `/courier altclick`.
 - **Bind on equip gear**: a new row in the rules, *Bind on equip*, sends your unbound bind-on-equip armour and weapons (green and better) to one character, ready for the auction house. A single-item rule, or *keep*, beats it, and soulbound copies are never sent. Also `/courier boe Name` (or `clear`).
 
 ## v1.0.1

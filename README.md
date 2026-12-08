@@ -15,6 +15,8 @@ For **WoW Forever** only.
 - **Bind on equip gear** to one character: unbound armour and weapons that bind when equipped,
   green and better (send them to your auction house alt). Bound copies, white gear and bind on
   pickup never go; an item rule (or keep) beats it.
+- **Alt-click to keep**: Alt-click an item in your bags and it's never mailed (an item rule set to
+  keep); Alt-click again to undo. `/courier altclick` turns the click off.
 - **Item rules** override the category: *Iron Ore → the engineer* even though Metal & Stone goes to
   the blacksmith, or **keep** to never send an item (keep your Mageroyal for your own potions).
 - **Suggested from your professions.** With [Forever Alts](https://github.com/paradosi/ForeverAlts)
@@ -72,6 +74,7 @@ On your blacksmith, his own Metal & Stone rule names him, so his ore stays put. 
 | `/courier` | Open or close the rules window |
 | `/courier send` | Send all (at a mailbox) |
 | `/courier stop` | Stop after the current letter |
+| `/courier altclick` | Turn Alt-click to keep on or off |
 | `/courier boe Name` | Unbound bind on equip gear (green and better) goes to Name; `clear` stops it, no name shows the rule |
 | `/courier item [item] Name` | Item rule. Shift-click the item into chat for the link, or give its ID. `keep` or `clear` instead of a name |
 | `/courier panel` | Turn the mailbox panel off or on |
@@ -95,6 +98,7 @@ Saved account-wide in `ForeverCourierDB`, so every character uses the same rules
 | `settings.panel` | `true` | Show the panel at the mailbox |
 | `settings.tooltip` | `true` | The *Courier:* line on item tooltips |
 | `settings.minimap` | `true` | Show the minimap button |
+| `settings.altKeep` | `true` | Alt-click an item in the bags toggles keep |
 | `settings.minimapAngle` | `265` | Where the button sits on the minimap's edge, in degrees |
 | `suggested` | unset | Set once the first-login suggestion has run |
 

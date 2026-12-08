@@ -22,8 +22,9 @@ Herbs to your alchemist, leather to your leatherworker, cloth to your tailor: se
 1. `/courier` (or the minimap button) opens the rules.
 2. Type a character's name for each category you want sent, or pick one from the list. **Suggest** fills the empty ones from Forever Alts.
 3. **Bind on equip**: name a character to get your unbound bind-on-equip gear (green and better).
-4. For a single item, drag it onto the **+** slot, type a name or `keep`, and press **Add**.
-5. Open any mailbox and press **Send all** in the Courier panel. **Stop** stops between letters.
+4. **Alt-click** an item in your bags to keep it (never sent); Alt-click again to undo.
+5. For a single item, drag it onto the **+** slot, type a name or `keep`, and press **Add**.
+6. Open any mailbox and press **Send all** in the Courier panel. **Stop** stops between letters.
 
 ## Slash commands
 
@@ -32,6 +33,7 @@ Herbs to your alchemist, leather to your leatherworker, cloth to your tailor: se
 | `/courier` | Open or close the rules window |
 | `/courier send` | Send all (at a mailbox) |
 | `/courier stop` | Stop after the current letter |
+| `/courier altclick` | Alt-click to keep on or off |
 | `/courier boe Name` | Bind on equip gear to Name; `clear` instead of a name stops it |
 | `/courier item [item] Name` | Item rule; `keep` or `clear` instead of a name |
 | `/courier panel` | Turn the mailbox panel off or on |

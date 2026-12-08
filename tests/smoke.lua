@@ -259,6 +259,23 @@ ForeverAltsDB = { chars = {
 ---- Load the addon
 
 NS = {}
+-- modified clicks on bag items, and the keys held
+function HandleModifiedItemClick() return false end
+KEYS = {}
+function IsAltKeyDown() return KEYS.alt end
+function IsShiftKeyDown() return KEYS.shift end
+function IsControlKeyDown() return KEYS.ctrl end
+function GetMouseButtonClicked() return KEYS.button or "LeftButton" end
+if not rawget(_G, "hooksecurefunc") then
+    function hooksecurefunc(a, b, c)
+        local t, k, f = a, b, c
+        if type(a) == "string" then t, k, f = _G, a, b end
+        local orig = t[k]
+        t[k] = function(...) local r = { orig(...) }; f(...); return unpack(r) end
+    end
+end
+local function BagLoc() return { IsBagAndSlot = function() return true end } end
+
 -- the vendored libraries (Libs/) expect these WoW string/table globals
 strmatch = string.match
 if not rawget(_G, "wipe") then wipe = function(t) for k in pairs(t) do t[k] = nil end return t end end
@@ -471,6 +488,26 @@ mb.scripts.OnClick(mb, "RightButton")
 check(#printed > 0, "minimap: right-click prints what the bags would send")
 mb.scripts.OnClick(mb, "LeftButton")
 check(not ForeverCourierRules:IsShown(), "minimap: left-click closes the rules window")
+
+---- Alt-click in the bags: keep
+ns.SetItemRule(2589, "clear")
+KEYS.alt = true
+HandleModifiedItemClick("|cff1eff00|Hitem:2589::|h[Linen Cloth]|h|r", BagLoc())
+check(ns.db.items[2589] == false, "Alt-click: kept (never sent)")
+HandleModifiedItemClick("|cff1eff00|Hitem:2589::|h[Linen Cloth]|h|r", BagLoc())
+check(ns.db.items[2589] == nil, "Alt-click again: not kept any more")
+KEYS.shift = true
+HandleModifiedItemClick("|Hitem:2589::|h[Linen Cloth]|h", BagLoc())
+check(ns.db.items[2589] == nil, "Alt+Shift-click: left to Blizzard")
+KEYS.shift, KEYS.button = nil, "RightButton"
+HandleModifiedItemClick("|Hitem:2589::|h[Linen Cloth]|h", BagLoc())
+check(ns.db.items[2589] == nil, "Alt-right-click: left alone")
+KEYS.button = nil
+ns.settings.altKeep = false
+HandleModifiedItemClick("|Hitem:2589::|h[Linen Cloth]|h", BagLoc())
+check(ns.db.items[2589] == nil, "Alt-click does nothing when turned off")
+ns.settings.altKeep = true
+KEYS.alt = nil
 
 ---- Bind on equip gear
 Fill({ { id = 7000, q = 2 }, { id = 7001, q = 3 }, { id = 7001, q = 3, bound = true }, { id = 7002, q = 3 },

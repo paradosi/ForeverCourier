@@ -176,9 +176,34 @@ function ns.Letters(mail)
     return math.ceil(#mail.slots / (ATTACHMENTS_MAX_SEND or 12))
 end
 
+---- Alt-click in the bags: keep it, or stop keeping it
+--
+-- Bag buttons send a modified click to Blizzard's HandleModifiedItemClick
+-- (link, itemLocation); we hook it (hooksecurefunc, so Blizzard's own Shift
+-- and Ctrl clicks are untouched) and act on Alt alone with the left button.
+
+function ns.ToggleKeep(itemID)
+    if ns.db.items[itemID] == false then
+        ns.SetItemRule(itemID, "clear")
+        return false
+    end
+    ns.SetItemRule(itemID, "keep")
+    return true
+end
+
+local function AltClick(link, itemLocation)
+    if not ns.settings.altKeep then return end
+    if not (IsAltKeyDown() and not IsShiftKeyDown() and not IsControlKeyDown()) then return end
+    if GetMouseButtonClicked() ~= "LeftButton" then return end
+    if not (itemLocation and itemLocation.IsBagAndSlot and itemLocation:IsBagAndSlot()) then return end
+    local id = type(link) == "string" and tonumber(link:match("|Hitem:(%d+)"))
+    if id then ns.ToggleKeep(id) end
+end
+
 ---- Tooltip: where this item would go
 
 function ns.OnLoad()
+    if HandleModifiedItemClick then hooksecurefunc("HandleModifiedItemClick", AltClick) end
     if not (TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall) then return end
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
         if not ns.settings.tooltip or tooltip ~= GameTooltip then return end

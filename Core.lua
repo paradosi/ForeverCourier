@@ -19,6 +19,7 @@ ns.defaults = {
     tooltip = true,      -- "Courier: to <name>" on item tooltips
     minimap = true,      -- the button on the minimap's edge (Minimap.lua)
     minimapAngle = 265,  -- where on the edge, in degrees (drag the button to move it)
+    altKeep = true,      -- Alt-click an item in the bags: keep it (never mailed), again to undo
 }
 
 local function Print(msg)
@@ -129,7 +130,7 @@ function ForeverCourier_OnCompartmentClick()
 end
 
 local HELP = "/courier opens the rules · /courier send · /courier stop · "
-    .. "/courier item [item] Name|keep|clear · /courier boe Name|clear · /courier panel · /courier tooltip · /courier minimap"
+    .. "/courier item [item] Name|keep|clear · /courier boe Name|clear · /courier altclick · /courier panel · /courier tooltip · /courier minimap"
 
 SLASH_FOREVERCOURIER1 = "/courier"
 SLASH_FOREVERCOURIER2 = "/forevercourier"
@@ -168,6 +169,9 @@ SlashCmdList.FOREVERCOURIER = function(msg)
         ns.UpdateMinimapButton()
         Print("minimap button " .. (ns.settings.minimap and "shown" or "hidden") .. ".")
         if ns.RefreshRules then ns.RefreshRules() end
+    elseif cmd == "altclick" then
+        ns.settings.altKeep = not ns.settings.altKeep
+        Print("Alt-click to keep " .. (ns.settings.altKeep and "on" or "off") .. ".")
     elseif cmd == "tooltip" then
         ns.settings.tooltip = not ns.settings.tooltip
         Print("tooltip line " .. (ns.settings.tooltip and "on" or "off") .. ".")
