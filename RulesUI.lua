@@ -12,7 +12,7 @@ local _, ns = ...
 local T = ns.T
 local C = T.C
 
-local W, H = 430, 590
+local W, H = 430, 620
 local LABEL_W, BOX_W = 120, 200
 local ITEM_ROW = 26
 
@@ -220,8 +220,35 @@ local function Build()
         catRows[cat.sub] = r
     end
 
+    -- Bind on equip gear: one more row under the categories
+    do
+        local r = CreateFrame("Frame", nil, win)
+        r:SetSize(W - 2 * T.PAD, 24)
+        r:SetPoint("TOPLEFT", sec, "BOTTOMLEFT", 0, -12 - #ns.CATEGORIES * 26 - 4)
+        local label = T.Text(r, T.display, 11, C.secondary)
+        label:SetPoint("LEFT", 0, 0)
+        label:SetWidth(LABEL_W)
+        label:SetText("BIND ON EQUIP")
+        r.box = NameBox(r, BOX_W, function(text)
+            if ns.Normal(text) ~= ns.Normal(ns.db.boe) then ns.SetBoERule(text) end
+        end)
+        r.box:SetPoint("LEFT", label, "RIGHT", 6, 0)
+        r.box:SetHint("green+ gear, unbound")
+        MenuButton(r, r.box, function(name) ns.SetBoERule(name) end)
+        r:EnableMouse(true)
+        r:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText("Bind on equip gear")
+            GameTooltip:AddLine("Armour and weapons that bind when equipped, still unbound, green and better. "
+                .. "A single-item rule (or keep) beats this.", 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        r:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        win.boeRow = r
+    end
+
     -- Single items
-    local items = Section(win, -62 - #ns.CATEGORIES * 26 - 30, "Single items (beat the category)")
+    local items = Section(win, -62 - (#ns.CATEGORIES + 1) * 26 - 34, "Single items (beat the category)")
     local slot = CreateFrame("Button", nil, win)
     slot:SetSize(32, 32)
     slot:SetPoint("TOPLEFT", items, "BOTTOMLEFT", 0, -14)
@@ -323,6 +350,7 @@ function ns.RefreshRules()
     for sub, r in pairs(catRows) do
         if not r.box:HasFocus() then r.box:SetText(ns.db.categories[sub] or "") end
     end
+    if not win.boeRow.box:HasFocus() then win.boeRow.box:SetText(ns.db.boe or "") end
     win.suggest:SetEnabled(#ns.KnownAlts() > 0)
     win.minimapTick:SetChecked(ns.settings.minimap)
 

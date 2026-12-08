@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **Bind on equip gear**: a new row in the rules, *Bind on equip*, sends your unbound bind-on-equip armour and weapons (green and better) to one character, ready for the auction house. A single-item rule, or *keep*, beats it, and soulbound copies are never sent. Also `/courier boe Name` (or `clear`).
+
 ## v1.0.1
 - The minimap button now works with addons that gather minimap buttons, such as Leatrix Plus ("Combine addon buttons"), HidingBar or ElvUI, which showed "This is a custom button" in place of its tooltip. It now uses the standard LibDBIcon library, and keeps its place on the minimap
 

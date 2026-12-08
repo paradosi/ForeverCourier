@@ -116,6 +116,8 @@ local ITEMS = {
     [2318] = { "Light Leather", 7, 6 }, [2589] = { "Linen Cloth", 7, 5 }, [2770] = { "Copper Ore", 7, 7 },
     [2840] = { "Copper Bar", 7, 7 }, [3371] = { "Empty Vial", 7, 11 }, [5000] = { "Quest Thing", 12, 0 },
     [10940] = { "Strange Dust", 7, 12 },
+    [7000] = { "Rugged Boots of the Bear", 4, 2, bind = 2 }, [7001] = { "Sharp Axe", 2, 0, bind = 2 },
+    [7002] = { "Dungeon Belt", 4, 1, bind = 1 },
 }
 C_Item = {
     GetItemInfoInstant = function(id)
@@ -125,8 +127,12 @@ C_Item = {
     GetItemNameByID = function(id) return ITEMS[id] and ITEMS[id][1] end,
     GetItemIconByID = function() return 134400 end,
     GetItemSubClassInfo = function() return nil end,
+    GetItemInfo = function(id)
+        local i = ITEMS[tonumber(id) or tonumber(tostring(id):match("item:(%d+)"))]
+        if i then return i[1], nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, i[2], i[3], i.bind or 0 end
+    end,
 }
-Enum = { BagIndex = { Backpack = 0, Bag_1 = 1, Bag_2 = 2, Bag_3 = 3, Bag_4 = 4, ReagentBag = 5 },
+Enum = { ItemBind = { None = 0, OnAcquire = 1, OnEquip = 2, OnUse = 3 }, BagIndex = { Backpack = 0, Bag_1 = 1, Bag_2 = 2, Bag_3 = 3, Bag_4 = 4, ReagentBag = 5 },
          TooltipDataType = { Item = 0 } }
 
 local bags
@@ -135,7 +141,7 @@ local function Fill(contents)
     for _, e in ipairs(contents) do
         local b = bags[e.bag or 0]
         table.insert(b, { itemID = e.id, stackCount = e.n or 1, isBound = e.bound or false, isLocked = false,
-                          quest = e.quest })
+                          quest = e.quest, quality = e.q or 1, hyperlink = "|Hitem:" .. e.id .. "|h" })
     end
 end
 C_Container = {
@@ -465,6 +471,27 @@ mb.scripts.OnClick(mb, "RightButton")
 check(#printed > 0, "minimap: right-click prints what the bags would send")
 mb.scripts.OnClick(mb, "LeftButton")
 check(not ForeverCourierRules:IsShown(), "minimap: left-click closes the rules window")
+
+---- Bind on equip gear
+Fill({ { id = 7000, q = 2 }, { id = 7001, q = 3 }, { id = 7001, q = 3, bound = true }, { id = 7002, q = 3 },
+       { id = 7000, q = 1 }, { id = 2589, n = 5 } })
+local function Has(p, to, id)
+    for _, m in ipairs(p) do if m.to == to and m.items[id] then return m.items[id] end end
+end
+ns.db.boe = nil
+check(not Has(ns.Plan(), "Pella Doss", 7000), "BoE: nothing sent without the rule")
+ns.SetBoERule("pella doss")
+local p = ns.Plan()
+check(ns.db.boe == "Pella Doss", "BoE: the rule saves a tidy name")
+check(Has(p, "Pella Doss", 7000) == 1 and Has(p, "Pella Doss", 7001) == 1,
+      "BoE: unbound green+ armour and weapons go (one each: bound and white copies stay)")
+check(not Has(p, "Pella Doss", 7002), "BoE: bind on pickup gear never goes")
+ns.SetItemRule(7001, "keep")
+check(not Has(ns.Plan(), "Pella Doss", 7001), "BoE: an item rule (keep) beats it")
+ns.SetItemRule(7001, "clear")
+check(ns.Route(7000) == nil, "BoE: the tooltip (no bag slot) shows no BoE route")
+ns.SetBoERule("clear")
+check(ns.db.boe == nil, "BoE: cleared")
 
 print(failures == 0 and "\nall passed" or ("\n" .. failures .. " FAILED"))
 os.exit(failures == 0 and 0 or 1)

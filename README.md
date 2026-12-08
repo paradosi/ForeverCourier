@@ -12,6 +12,9 @@ For **WoW Forever** only.
 
 - **Category rules.** One recipient per Trade Goods category: Herbs, Cloth, Leather,
   Metal & Stone, Enchanting, Elemental, Cooking, Parts, Other.
+- **Bind on equip gear** to one character: unbound armour and weapons that bind when equipped,
+  green and better (send them to your auction house alt). Bound copies, white gear and bind on
+  pickup never go; an item rule (or keep) beats it.
 - **Item rules** override the category: *Iron Ore → the engineer* even though Metal & Stone goes to
   the blacksmith, or **keep** to never send an item (keep your Mageroyal for your own potions).
 - **Suggested from your professions.** With [Forever Alts](https://github.com/paradosi/ForeverAlts)
@@ -69,6 +72,7 @@ On your blacksmith, his own Metal & Stone rule names him, so his ore stays put. 
 | `/courier` | Open or close the rules window |
 | `/courier send` | Send all (at a mailbox) |
 | `/courier stop` | Stop after the current letter |
+| `/courier boe Name` | Unbound bind on equip gear (green and better) goes to Name; `clear` stops it, no name shows the rule |
 | `/courier item [item] Name` | Item rule. Shift-click the item into chat for the link, or give its ID. `keep` or `clear` instead of a name |
 | `/courier panel` | Turn the mailbox panel off or on |
 | `/courier tooltip` | Turn the tooltip line off or on |
@@ -87,6 +91,7 @@ Saved account-wide in `ForeverCourierDB`, so every character uses the same rules
 |---|---|---|
 | `categories[subclassID]` | empty | Recipient for that Trade Goods subclass |
 | `items[itemID]` | empty | Recipient for one item, or `false` = keep |
+| `boe` | unset | Recipient for unbound bind on equip armour and weapons, green and better |
 | `settings.panel` | `true` | Show the panel at the mailbox |
 | `settings.tooltip` | `true` | The *Courier:* line on item tooltips |
 | `settings.minimap` | `true` | Show the minimap button |
@@ -96,8 +101,11 @@ Saved account-wide in `ForeverCourierDB`, so every character uses the same rules
 ## How it works
 
 **Routing** (`Rules.lua`). An item rule wins. Otherwise, if the item is Trade Goods (class 7),
-the rule for its subclass applies. The subclass IDs are Forever's own, checked against wowdb.dev's
-copy of the game data:
+the rule for its subclass applies. Last, the **bind on equip** rule takes a bag slot whose item is
+armour (class 4) or a weapon (class 2), green or better (the slot's `quality`), not `isBound`, with
+`bindType == Enum.ItemBind.OnEquip` (`C_Item.GetItemInfo`'s 14th value, from the slot's own link).
+It is judged per copy, so the tooltip line never shows it. The subclass IDs are Forever's own,
+checked against wowdb.dev's copy of the game data:
 
 | Subclass | Category | Examples | Suggested profession |
 |---|---|---|---|

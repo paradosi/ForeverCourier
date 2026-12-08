@@ -178,7 +178,7 @@ function ns.RefreshPanel()
     end
 
     if #plan == 0 then
-        local anyRule = next(ns.db.categories) ~= nil or next(ns.db.items) ~= nil
+        local anyRule = next(ns.db.categories) ~= nil or next(ns.db.items) ~= nil or ns.db.boe ~= nil
         panel.empty:SetText(anyRule and "Nothing in your bags matches a rule."
             or "No rules yet. Press Rules to say who gets your herbs, cloth, leather and ore.")
         panel.empty:Show()

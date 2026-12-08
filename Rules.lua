@@ -7,6 +7,11 @@
 -- 244 items (vials, dyes, flux, gems), so it gets no suggestion: route those
 -- one item at a time.
 --
+-- Bind on equip gear (jim, 2026-12-08) has one rule of its own: unbound
+-- armour and weapons that bind when equipped, green (uncommon) and better, go
+-- to one character. An item rule beats it; it only ever applies to a bag slot,
+-- because whether a BoE is still unbound is a property of that copy.
+--
 -- An item rule beats a category rule. Never sent, whatever the rules say:
 -- soulbound items (they can't be mailed), quest items, locked slots, and
 -- anything addressed to the character you're playing.
@@ -56,6 +61,12 @@ function ns.SetItemRule(itemID, who)
     ns.Changed()
 end
 
+function ns.SetBoERule(who)
+    local w = ns.Normal(who)
+    ns.db.boe = (w ~= "" and w ~= "clear") and ns.Tidy(who) or nil
+    ns.Changed()
+end
+
 function ns.SetCategoryRule(sub, who)
     local w = ns.Normal(who)
     ns.db.categories[sub] = (w ~= "" and w ~= "clear") and ns.Tidy(who) or nil
@@ -93,9 +104,23 @@ end
 
 ---- Routing
 
--- Who an item goes to, and why: name, "item" | "category". false = kept by rule.
--- nil = no rule.
-function ns.Route(itemID)
+local WEAPON, ARMOR = 2, 4
+local GREEN = 2   -- Enum.ItemQuality.Uncommon
+
+-- An unbound copy of bind on equip gear, green or better. info: the bag slot's
+-- C_Container.GetContainerItemInfo (its hyperlink, quality and isBound).
+function ns.IsBoE(info)
+    if not info or info.isBound or (info.quality or 0) < GREEN then return false end
+    local _, _, _, _, _, classID = C_Item.GetItemInfoInstant(info.itemID)
+    if classID ~= WEAPON and classID ~= ARMOR then return false end
+    local bindType = select(14, C_Item.GetItemInfo(info.hyperlink or info.itemID))
+    return bindType == Enum.ItemBind.OnEquip
+end
+
+-- Who an item goes to, and why: name, "item" | "category" | "boe". false = kept
+-- by rule. nil = no rule. slot: the bag slot's info, for the BoE rule (the
+-- tooltip has none, so it never shows a BoE route).
+function ns.Route(itemID, slot)
     local rule = ns.db.items[itemID]
     if rule ~= nil then return rule, "item" end
     local _, _, _, _, _, classID, subclassID = C_Item.GetItemInfoInstant(itemID)
@@ -103,6 +128,7 @@ function ns.Route(itemID)
         local who = ns.db.categories[subclassID]
         if who then return who, "category" end
     end
+    if ns.db.boe and slot and ns.IsBoE(slot) then return ns.db.boe, "boe" end
 end
 
 local function Bags()
@@ -122,7 +148,7 @@ function ns.Plan()
                 local quest = C_Container.GetContainerItemQuestInfo(bag, slot)
                 local _, _, _, _, _, classID = C_Item.GetItemInfoInstant(info.itemID)
                 if classID ~= QUEST and not (quest and (quest.isQuestItem or quest.questID)) then
-                    local who = ns.Route(info.itemID)
+                    local who = ns.Route(info.itemID, info)
                     if who and ns.IsMe(who) then
                         plan.skipped.self = plan.skipped.self + 1
                     elseif who then

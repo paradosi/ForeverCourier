@@ -81,6 +81,7 @@ local function InitDB()
     db.version = 1
     db.categories = db.categories or {}   -- Trade Goods subclassID -> recipient name
     db.items = db.items or {}             -- itemID -> recipient name, or false: keep it
+    -- db.boe: recipient of unbound bind on equip gear (green and better), or nil
     db.settings = db.settings or {}
     for k, v in pairs(ns.defaults) do
         if db.settings[k] == nil then db.settings[k] = v end
@@ -128,7 +129,7 @@ function ForeverCourier_OnCompartmentClick()
 end
 
 local HELP = "/courier opens the rules · /courier send · /courier stop · "
-    .. "/courier item [item] Name|keep|clear · /courier panel · /courier tooltip · /courier minimap"
+    .. "/courier item [item] Name|keep|clear · /courier boe Name|clear · /courier panel · /courier tooltip · /courier minimap"
 
 SLASH_FOREVERCOURIER1 = "/courier"
 SLASH_FOREVERCOURIER2 = "/forevercourier"
@@ -150,6 +151,14 @@ SlashCmdList.FOREVERCOURIER = function(msg)
             return
         end
         ns.SetItemRule(id, who)
+    elseif cmd == "boe" then
+        if rest == "" then
+            Print(ns.db.boe and ("bind on equip gear goes to " .. ns.db.boe .. ". /courier boe clear to stop.")
+                or "/courier boe Name   sends unbound bind on equip gear (green and better) to Name.")
+            return
+        end
+        ns.SetBoERule(rest)
+        Print(ns.db.boe and ("bind on equip gear goes to " .. ns.db.boe .. ".") or "bind on equip rule cleared.")
     elseif cmd == "panel" then
         ns.settings.panel = not ns.settings.panel
         Print("mailbox panel " .. (ns.settings.panel and "on" or "off") .. ".")
